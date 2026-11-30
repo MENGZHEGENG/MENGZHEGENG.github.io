@@ -16,5 +16,5 @@ scholar_pending: true
 paperurl: https://arxiv.org/pdf/2611.35051
 pdfurl: https://arxiv.org/pdf/2611.35051
 huggingfaceurl: https://huggingface.co/papers/2611.35051
-omit_doi_search: true
+doi: https://doi.org/10.48550/arXiv.2611.35051
 ---
