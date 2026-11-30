@@ -1,7 +1,7 @@
 ---
 title: 'Measuring Answer-Gate Selection in Multimodal Self-Training: Held-Out Accuracy on Generated Counting Tasks'
 authors: Mengzhe Geng*, Guanqi Zhu, Yehui Tang, Xin Chen
-venue: arXiv
+venue: arXiv preprint arXiv:2611.35051
 year: 2026
 publication_date: '2026-11-25'
 latest_work: true
@@ -13,9 +13,7 @@ category: preprints
 scholar_sort_order: 0.05
 scholar_rank: pending-answer-gate-selection
 scholar_pending: true
-paperurl: /files/measuring-answer-gate-selection-in-multimodal-self-training.pdf
-pdfurl: /files/measuring-answer-gate-selection-in-multimodal-self-training.pdf
-publication_status: 'To appear on arXiv on Nov. 29, 2026'
-doi_pending: true
+paperurl: https://arxiv.org/pdf/2611.35051
+pdfurl: https://arxiv.org/pdf/2611.35051
 omit_doi_search: true
 ---
