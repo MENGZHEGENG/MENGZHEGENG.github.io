@@ -152,8 +152,12 @@ show_safety_notice: false
 <h2 id="huggingface-daily-papers">Hugging Face Daily Papers</h2>
 <p>If you find these papers interesting, please consider upvoting them on Hugging Face.</p>
 <details class="daily-papers-disclosure">
-  <summary><span class="daily-papers-count">2 papers</span><span class="daily-papers-date">Featured Oct 14, 2026</span></summary>
+  <summary><span class="daily-papers-count">3 papers</span><span class="daily-papers-date">Featured Oct 14 and Nov 30, 2026</span></summary>
   <div class="daily-papers-list">
+    <article class="daily-papers-entry">
+      <h3><a href="https://huggingface.co/papers/2611.35051" target="_blank" rel="noopener noreferrer">Measuring Answer-Gate Selection in Multimodal Self-Training: Held-Out Accuracy on Generated Counting Tasks</a></h3>
+      <p class="publication-meta">{% include publication-authors.html authors="Mengzhe Geng*, Guanqi Zhu, Yehui Tang, Xin Chen" %} <span aria-hidden="true">·</span> <a href="https://arxiv.org/abs/2611.35051" target="_blank" rel="noopener noreferrer">arXiv:2611.35051</a></p>
+    </article>
     <article class="daily-papers-entry">
       <h3><a href="https://huggingface.co/papers/2610.10808" target="_blank" rel="noopener noreferrer">Controlled Acquisition and Abstention in Three-Channel Score Conflicts</a></h3>
       <p class="publication-meta">{% include publication-authors.html authors="Mengzhe Geng" %} <span aria-hidden="true">·</span> <a href="https://arxiv.org/abs/2610.10808" target="_blank" rel="noopener noreferrer">arXiv:2610.10808</a></p>
