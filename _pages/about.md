@@ -2,9 +2,9 @@
 layout: single
 permalink: /
 title: "Mengzhe Geng"
-seo_title: "Mengzhe Geng · Artificial Intelligence and Machine Learning"
-description: "Mengzhe Geng is a Research Scientist at the National Research Council Canada studying artificial intelligence and machine learning across speech and language technology, multimodal systems, and interdisciplinary applications."
-last_modified_at: 2026-11-07
+seo_title: "Mengzhe Geng | AI Research Scientist in Speech and Language"
+description: "Research Scientist Mengzhe Geng studies speech and language technology, multimodal AI, and interdisciplinary applications at the National Research Council Canada."
+last_modified_at: 2026-11-30
 author_profile: true
 classes: wide
 show_safety_notice: false
@@ -28,8 +28,7 @@ show_safety_notice: false
 
 <p class="availability-notice student-opportunity-notice"><strong>Prospective students:</strong> I welcome students with social science backgrounds to pursue interdisciplinary research collaborations aimed at publication in peer-reviewed venues. A computer science background is not required. To apply, email your CV and academic transcripts from the bachelor’s level onward to <a href="mailto:Mengzhe.Geng@nrc-cnrc.gc.ca">Mengzhe.Geng@nrc-cnrc.gc.ca</a>. Students in Canada can explore the NRC <a href="https://nrc.canada.ca/en/corporate/careers/nrc-co-op-program">Co-op Program</a> and <a href="https://nrc.canada.ca/en/corporate/careers/nrc-student-employment-program">Student Employment Program</a>; eligibility and application routes vary by program.</p>
 
-<p class="lede">My research spans artificial intelligence and machine learning, including accessible speech, low-resource and multilingual language technology, adaptive speech models, speech and audio generation, spoken agents, and multimodal systems.</p>
-<p class="lede">I also study interdisciplinary applications of AI in linguistics, finance, psychology, media studies, neuroscience, and related fields.</p>
+<p class="lede">My research spans artificial intelligence and machine learning, including accessible speech, low-resource and multilingual language technology, adaptive speech models, speech and audio generation, spoken agents, and multimodal systems. I also study AI for humanity.</p>
 
 <p class="profile-actions"><a class="button-link" href="/publications/">Browse publications</a> <a href="{{ site.author.googlescholar }}">Google Scholar profile <span aria-hidden="true">↗</span></a></p>
 <p class="explore-note">Explore linked papers, programs, and resources.</p>
