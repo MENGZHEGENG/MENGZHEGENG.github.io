@@ -517,7 +517,7 @@ html[data-theme="dark"] .research-card {
   text-decoration: none;
 }
 
-.archive .publication-page-entry .publication-actions a:is(.publication-action--pdf, .publication-action--doi):is(:link, :visited, :hover, :focus-visible, :active) {
+.archive .publication-page-entry .publication-actions a:is(.publication-action--pdf, .publication-action--doi, .publication-action--huggingface):is(:link, :visited, :hover, :focus-visible, :active) {
   text-decoration: none;
 }
 
@@ -1682,6 +1682,7 @@ a.btn:hover {
 /* Keep publication controls and linked titles clean in every link state. */
 .page__content a.publication-action--pdf:is(:link, :visited, :hover, :focus-visible, :active),
 .page__content a.publication-action--doi:is(:link, :visited, :hover, :focus-visible, :active),
+.page__content a.publication-action--huggingface:is(:link, :visited, :hover, :focus-visible, :active),
 .page__content .publication-entry h2 a:is(:link, :visited, :hover, :focus-visible, :active),
 .page__content .publication-entry h3 a:is(:link, :visited, :hover, :focus-visible, :active),
 .page__content .daily-papers-entry h2 a:is(:link, :visited, :hover, :focus-visible, :active),

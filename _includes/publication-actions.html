@@ -17,6 +17,9 @@
   {% else %}
     <a class="publication-action publication-action--pdf" href="{{ pdf_url | escape }}" target="_blank" rel="noopener noreferrer"{% unless post.paperurl or post.pdfurl %} title="Open this Google Scholar record to check for a linked PDF"{% endunless %}>PDF</a>
   {% endif %}
+  {% if post.huggingfaceurl %}
+    <a class="publication-action publication-action--huggingface" href="{{ post.huggingfaceurl | escape }}" target="_blank" rel="noopener noreferrer" aria-label="Open Hugging Face Daily Papers entry for {{ post.title | escape }}" title="Hugging Face Daily Papers">Hugging Face</a>
+  {% endif %}
   {% if post.doi %}
     {% assign doi_description = 'Open DOI record for ' | append: post.title %}
     {% if post.doiurl %}
