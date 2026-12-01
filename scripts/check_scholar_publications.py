@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import html
+import json
 import os
 import re
 import sys
@@ -221,6 +222,14 @@ def read_site_record_ids() -> tuple[set[str], set[str]]:
         if record_id in ids:
             raise RuntimeError(f"duplicate Scholar citation ID in publication files: {path.name}")
         ids.add(record_id)
+        aliases = re.search(r"(?m)^scholar_alias_ids:\s*(\[.*\])\s*$", frontmatter)
+        if aliases:
+            for alias in json.loads(aliases.group(1)):
+                if not isinstance(alias, str) or not re.fullmatch(r"[A-Za-z0-9_-]+", alias):
+                    raise RuntimeError(f"invalid Scholar alias in {path.name}")
+                if alias in ids:
+                    raise RuntimeError(f"duplicate Scholar alias in {path.name}")
+                ids.add(alias)
     return ids, pending_titles
 
 
