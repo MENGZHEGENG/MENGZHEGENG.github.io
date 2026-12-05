@@ -254,7 +254,7 @@ show_safety_notice: false
     <div class="award-group__content">
       <ul class="award-list">
         <li class="award-item"><strong>Reliable and Inclusive Speech and Language Technologies</strong>, <a href="https://www.psl.eu/en" target="_blank" rel="noopener noreferrer">Paris Sciences et Lettres University</a></li>
-        <li class="award-item"><strong>In the Era of Voice Agents</strong>, International Institute of Information Technology, India</li>
+        <li class="award-item"><strong>In the Era of Voice Agents</strong>, Indian Institute of Information Technology, <time datetime="2026-12-05">December 5, 2026</time></li>
         <li class="award-item"><strong>In the Era of Voice Agents</strong>, <a href="https://www.berkeley.edu/" target="_blank" rel="noopener noreferrer">University of California, Berkeley</a></li>
       </ul>
     </div>
