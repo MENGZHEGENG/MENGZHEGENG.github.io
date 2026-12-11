@@ -28,7 +28,7 @@ export default {
       return new Response(request.method === "HEAD" ? null : notice, {
         status: 503,
         headers: {
-          "Cache-Control": "no-store",
+          "Cache-Control": "no-store, no-transform",
           "Content-Type": "text/html; charset=UTF-8",
         },
       });

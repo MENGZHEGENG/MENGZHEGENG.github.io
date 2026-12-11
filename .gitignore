@@ -3,6 +3,7 @@ _site/
 _site_cloudflare/
 _site_legacy/
 _data/statable_visitor_count.json
+_data/cloudflare_visitor_count.json
 .sass-cache/
 
 # Ignore the directory for local files during development
