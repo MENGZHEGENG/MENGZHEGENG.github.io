@@ -8,8 +8,6 @@ on:
 permissions:
   actions: read
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: github-pages
@@ -19,7 +17,7 @@ jobs:
   refresh-and-deploy:
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: https://mengzhegeng.com
     runs-on: ubuntu-24.04
     steps:
       - name: Skip delayed duplicate scheduled refreshes
@@ -81,9 +79,6 @@ jobs:
         env:
           STATABLE_API_KEY: ${{ secrets.STATABLE_API_KEY }}
         run: python3 scripts/fetch_statable_visitor_count.py
-      - name: Build Jekyll site
-        if: steps.duplicate-check.outputs.skip != 'true'
-        run: JEKYLL_ENV=production bundle exec jekyll build
       - name: Build for Cloudflare
         if: steps.duplicate-check.outputs.skip != 'true'
         run: JEKYLL_ENV=production bundle exec jekyll build --config _config.yml,_cloudflare/jekyll.yml --destination _site_cloudflare
@@ -97,42 +92,3 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: npx --yes wrangler@4 deploy --config _cloudflare/wrangler.toml
-      - name: Configure GitHub Pages
-        if: steps.duplicate-check.outputs.skip != 'true'
-        uses: actions/configure-pages@v5
-      - name: Upload Pages artifact
-        if: steps.duplicate-check.outputs.skip != 'true'
-        uses: actions/upload-pages-artifact@v4
-        with:
-          path: _site
-      - name: Wait for Pages artifact to become available to the deploy action
-        if: steps.duplicate-check.outputs.skip != 'true'
-        uses: actions/github-script@v9
-        with:
-          script: |
-            core.info("Waiting 60 seconds for GitHub Pages to index the uploaded artifact.");
-            await new Promise((resolve) => setTimeout(resolve, 60_000));
-            const runId = Number(context.runId);
-            for (let attempt = 1; attempt <= 12; attempt += 1) {
-              const { data } = await github.rest.actions.listWorkflowRunArtifacts({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                run_id: runId,
-                per_page: 100
-              });
-              const artifact = data.artifacts.find(
-                (item) => item.name === "github-pages" && !item.expired
-              );
-              if (artifact) {
-                core.info(`Pages artifact is visible to the Actions API (attempt ${attempt}).`);
-                return;
-              }
-              if (attempt < 12) {
-                await new Promise((resolve) => setTimeout(resolve, 5000));
-              }
-            }
-            core.setFailed("Pages artifact was not visible to the Actions API after 60 seconds.");
-      - name: Deploy to GitHub Pages
-        if: steps.duplicate-check.outputs.skip != 'true'
-        id: deployment
-        uses: actions/deploy-pages@v5
