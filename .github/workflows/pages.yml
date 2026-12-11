@@ -108,6 +108,19 @@ jobs:
       - name: Build Jekyll site
         if: github.event_name != 'schedule' || steps.schedule-gate.outputs.run_refresh == 'true'
         run: JEKYLL_ENV=production bundle exec jekyll build
+      - name: Build for Cloudflare
+        if: github.event_name != 'schedule' || steps.schedule-gate.outputs.run_refresh == 'true'
+        run: JEKYLL_ENV=production bundle exec jekyll build --config _config.yml,_cloudflare/jekyll.yml --destination _site_cloudflare
+      - name: Set up Node.js for Cloudflare deployment
+        if: github.event_name != 'schedule' || steps.schedule-gate.outputs.run_refresh == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Deploy to Cloudflare Workers
+        if: github.event_name != 'schedule' || steps.schedule-gate.outputs.run_refresh == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npx --yes wrangler@4 deploy --config _cloudflare/wrangler.toml
       - name: Configure GitHub Pages
         if: github.event_name != 'schedule' || steps.schedule-gate.outputs.run_refresh == 'true'
         uses: actions/configure-pages@v5

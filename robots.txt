@@ -1,4 +1,6 @@
+---
+---
 User-agent: *
 Allow: /
 
-Sitemap: https://mengzhegeng.github.io/sitemap.xml
+Sitemap: {{ '/sitemap.xml' | absolute_url }}
