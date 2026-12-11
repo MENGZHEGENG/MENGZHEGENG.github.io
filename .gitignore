@@ -1,6 +1,7 @@
 # Ignore the contents of the _site directory and other cache directories
 _site/
 _site_cloudflare/
+_site_legacy/
 _data/statable_visitor_count.json
 .sass-cache/
 
