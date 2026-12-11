@@ -105,6 +105,13 @@ jobs:
             echo
             echo "The visitor counts and location breakdown could not be refreshed. The site will show unavailable states rather than stale values."
           } >> "$GITHUB_STEP_SUMMARY"
+      - name: Refresh Cloudflare browser visits
+        if: github.event_name != 'schedule' || steps.schedule-gate.outputs.run_refresh == 'true'
+        continue-on-error: true
+        env:
+          CLOUDFLARE_ANALYTICS_API_TOKEN: ${{ secrets.CLOUDFLARE_ANALYTICS_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ANALYTICS_ACCOUNT_ID: '83cad7a3077d56d23812ac215f4d6e9e'
+        run: python3 scripts/fetch_cloudflare_visitor_count.py
       - name: Build for Cloudflare
         if: github.event_name != 'schedule' || steps.schedule-gate.outputs.run_refresh == 'true'
         run: JEKYLL_ENV=production bundle exec jekyll build --config _config.yml,_cloudflare/jekyll.yml --destination _site_cloudflare

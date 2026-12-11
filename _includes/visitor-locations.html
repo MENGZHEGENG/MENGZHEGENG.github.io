@@ -1,0 +1,18 @@
+<details class="visitor-counter__locations">
+  <summary>
+    <span>{{ include.label }}</span>
+    <span class="visitor-counter__location-total">last 7 days · {{ include.countries.size }} locations</span>
+  </summary>
+  <div class="visitor-counter__country-breakdown">
+    <ol class="visitor-counter__country-list">
+      {% for country in include.countries %}
+        <li>
+          <span class="visitor-counter__country-name">{{ country.name | escape }}</span>
+          <span class="visitor-counter__country-count">{{ country[include.count_key] }}<span class="screen-reader-text"> {{ include.unit }}</span></span>
+          <span class="visitor-counter__country-bar" aria-hidden="true"><span style="width: {{ country.bar_percent }}%;"></span></span>
+        </li>
+      {% endfor %}
+    </ol>
+    <p class="visitor-counter__country-note">Location estimates are approximate; counts may not add to the 7-day total.</p>
+  </div>
+</details>

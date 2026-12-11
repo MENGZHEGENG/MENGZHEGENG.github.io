@@ -79,6 +79,13 @@ jobs:
         env:
           STATABLE_API_KEY: ${{ secrets.STATABLE_API_KEY }}
         run: python3 scripts/fetch_statable_visitor_count.py
+      - name: Refresh Cloudflare browser visits
+        if: steps.duplicate-check.outputs.skip != 'true'
+        continue-on-error: true
+        env:
+          CLOUDFLARE_ANALYTICS_API_TOKEN: ${{ secrets.CLOUDFLARE_ANALYTICS_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ANALYTICS_ACCOUNT_ID: '83cad7a3077d56d23812ac215f4d6e9e'
+        run: python3 scripts/fetch_cloudflare_visitor_count.py
       - name: Build for Cloudflare
         if: steps.duplicate-check.outputs.skip != 'true'
         run: JEKYLL_ENV=production bundle exec jekyll build --config _config.yml,_cloudflare/jekyll.yml --destination _site_cloudflare
