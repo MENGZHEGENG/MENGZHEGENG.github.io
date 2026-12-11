@@ -1,0 +1,12 @@
+name = "engzhegeng-academic-site"
+account_id = "83cad7a3077d56d23812ac215f4d6e9e"
+main = "./worker.mjs"
+compatibility_date = "2026-12-10"
+workers_dev = false
+preview_urls = false
+
+[assets]
+directory = "../_site_cloudflare"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "404-page"
