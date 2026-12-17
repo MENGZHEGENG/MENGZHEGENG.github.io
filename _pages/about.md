@@ -30,7 +30,7 @@ show_safety_notice: false
 
 <p class="lede">My research spans artificial intelligence and machine learning, including accessible speech, low-resource and multilingual language technology, adaptive speech models, speech and audio generation, spoken agents, and multimodal systems. I also study AI for humanity.</p>
 
-<p class="profile-actions"><a class="button-link" href="/publications/">Browse publications</a> <a href="{{ site.author.googlescholar }}">Google Scholar profile <span aria-hidden="true">↗</span></a></p>
+<p class="profile-actions"><a class="button-link" href="/publications/">Browse publications</a> {% if site.author.googlescholar %}<a href="{{ site.author.googlescholar }}">Google Scholar profile <span aria-hidden="true">↗</span></a>{% endif %}</p>
 <p class="explore-note">Explore linked papers, programs, and resources.</p>
 
 <div class="scholar-stats" aria-label="Google Scholar metrics">
@@ -138,7 +138,7 @@ show_safety_notice: false
 {% endfor %}
 <script defer src="{{ '/assets/js/publication-timeline.js' | prepend: base_path }}"></script>
 <script defer src="{{ '/assets/js/publication-citations.js' | prepend: base_path }}"></script>
-<p class="more-link"><a href="/publications/">View the full publication list <span aria-hidden="true">→</span></a> <span aria-hidden="true">·</span> <a href="{{ site.author.googlescholar }}">All publications on Google Scholar</a></p>
+<p class="more-link"><a href="/publications/">View the full publication list <span aria-hidden="true">→</span></a> {% if site.author.googlescholar %}<span aria-hidden="true">·</span> <a href="{{ site.author.googlescholar }}">All publications on Google Scholar</a>{% endif %}</p>
 </details>
 
 <h2 id="researchpod">ResearchPod</h2>
@@ -369,4 +369,8 @@ show_safety_notice: false
 </div>
 
 <h2>Profiles</h2>
+{% if site.author.googlescholar %}
 <p class="complete-publication-links">For the complete publication record, visit <a href="{{ site.author.googlescholar }}">Google Scholar</a> or browse the <a href="{{ '/publications/' | relative_url }}">Publications page</a>.</p>
+{% else %}
+<p class="complete-publication-links">Browse the complete publication record on the <a href="{{ '/publications/' | relative_url }}">Publications page</a>.</p>
+{% endif %}
